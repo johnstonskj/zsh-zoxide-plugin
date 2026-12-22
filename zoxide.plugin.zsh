@@ -26,6 +26,8 @@ zoxide_plugin_init() {
     fi
 
     @zplugins_define_alias zoxide cd 'z'
+
+    @zplugins_register_deferred_eval zoxide '$(zoxide init zsh)'
 }
 
 # @internal
