@@ -11,28 +11,24 @@
 # * `_ZO_DATA_DIR`; set to `${XDG_DATA_HOME}/zoxide`.
 #
 
-############################################################################
-# @section Lifecycle
-# @description Plugin lifecycle functions.
-#
+zplugins_declare_plugin_dependencies zoxide xdg
+
+typeset -g _ZO_DATA_DIR
 
 zoxide_plugin_init() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_save zoxide _ZO_DATA_DIR
-    typeset -g _ZO_DATA_DIR="${XDG_DATA_HOME}/zoxide"
-    if [[ ! -d "${_ZO_DATA_DIR}" ]]; then
-        mkdir -p "${_ZO_DATA_DIR}"
-    fi
+    zplugins_envvar_save zoxide _ZO_DATA_DIR
+    typeset -g _ZO_DATA_DIR="$(xdg_data_for zoxide create)"
 
-    @zplugins_define_alias zoxide cd 'z'
+    zplugins_define_alias zoxide cd 'z'
 
-    @zplugins_register_deferred_eval zoxide '$(zoxide init zsh)'
+    zplugins_register_deferred_eval zoxide '$(zoxide init zsh)'
 }
 
 # @internal
 zoxide_plugin_unload() {
     builtin emulate -L zsh
 
-    @zplugins_envvar_restore zoxide _ZO_DATA_DIR
+    zplugins_envvar_restore zoxide _ZO_DATA_DIR
 }
