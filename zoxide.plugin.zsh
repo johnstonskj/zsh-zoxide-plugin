@@ -19,11 +19,11 @@ zoxide_plugin_init() {
     builtin emulate -L zsh
 
     zplugins_envvar_save zoxide _ZO_DATA_DIR
-    typeset -g _ZO_DATA_DIR="$(xdg_data_for zoxide create)"
+    _ZO_DATA_DIR="$(xdg_data_for zoxide create)"
 
     zplugins_define_alias zoxide cd 'z'
 
-    zplugins_register_deferred_eval zoxide '$(zoxide init zsh)'
+    zplugins_register_deferred_self zoxide init zsh
 }
 
 # @internal
