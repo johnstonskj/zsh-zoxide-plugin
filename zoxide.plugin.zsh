@@ -11,8 +11,6 @@
 # * `_ZO_DATA_DIR`; set to `${XDG_DATA_HOME}/zoxide`.
 #
 
-zplugins_declare_plugin_dependencies zoxide xdg
-
 typeset -g _ZO_DATA_DIR
 
 zoxide_plugin_init() {
